@@ -104,8 +104,8 @@
       if (!apps.length) return;
       total += apps.length;
       var sec = el('section');
-      var h = el('h2', '', cat.toUpperCase() + ' ');
-      h.appendChild(el('span', '', '(' + apps.length + ')'));
+      var h = el('h2', '', cat.toUpperCase());
+      h.appendChild(el('span', '', String(apps.length)));
       sec.appendChild(h);
       var g = el('div', 'grid');
       apps.forEach(function (a) { g.appendChild(card(a)); });
