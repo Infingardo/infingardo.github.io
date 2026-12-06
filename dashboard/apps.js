@@ -5,7 +5,7 @@
 
   var HUE = {
     Oncologia: 215, Vasi: 0, Cute: 140, GI: 38, IIC: 265, Molecolare: 195,
-    Ematologia: 172, Nutrizione: 105, Multiorgano: 185, ORL: 85, SNC: 285, Citologia: 160, Altro: 330
+    Ematologia: 172, Multiorgano: 185, ORL: 85, SNC: 285, Citologia: 160, Altro: 330
   };
 
   var B = 'https://infingardo.github.io/';
@@ -33,7 +33,6 @@
     { cat: 'Medicina', sub: 'SNC',         name: 'Sistema Nervoso Centrale - Gliomi', url: B + 'snc-diagnostic-tool/', description: 'Neoplasie cerebrali WHO 2021' },
     { cat: 'Medicina', sub: 'GI',          name: 'Stomaco - Gastriti (USS e OLGA)', url: B + 'Gastriti/', description: 'Patologie gastriche e Helicobacter pylori' },
     { cat: 'Medicina', sub: 'Oncologia',   name: 'TNM 9ª Ed. - Stadiazione oncologica', url: B + 'TNM/', description: 'Classificazione TNM UICC 2025 — 26 sedi, staging interattivo, referto' },
-    { cat: 'Medicina', sub: 'Nutrizione',  name: 'NutriLens', url: B + 'NutriLens/', description: 'Valutazione clinico-nutrizionale per porzione' },
     { cat: 'Medicina', sub: 'Oncologia',   name: 'Urotelio - Proliferazioni e neoplasie', url: B + 'Urologia/urotelio/', description: 'Checklist WHO 2022 (5ª ed.) delle proliferazioni e neoplasie uroteliali' },
 
     { cat: 'Altro', sub: 'Altro', name: 'Bretagna + Normandia 2026', url: B + 'bretagna-normandia-2026/', description: 'Dossier di viaggio interattivo, 1-13 agosto 2026' },
@@ -41,7 +40,8 @@
     { cat: 'Altro', sub: 'Altro', name: 'Enigmistica', url: B + 'Enigmistica/', description: 'Giochi di parole e rebus' },
     { cat: 'Altro', sub: 'Altro', name: 'GeoBussola', url: B + 'GeoBussola/', description: 'La sfida delle capitali' },
     { cat: 'Altro', sub: 'Altro', name: 'Incroci equini', url: B + 'equini-breeding-app/', description: 'Gestione allevamento equini' },
-        { cat: 'Altro', sub: 'Altro', name: 'Scacco Sprint', url: B + 'scacco-sprint/', description: 'Laboratorio di scacchi offline: posizioni e ripasso degli errori' }
+        { cat: 'Altro', sub: 'Altro', name: 'NutriLens', url: B + 'NutriLens/', description: 'Valutazione clinico-nutrizionale per porzione' },
+    { cat: 'Altro', sub: 'Altro', name: 'Scacco Sprint', url: B + 'scacco-sprint/', description: 'Laboratorio di scacchi offline: posizioni e ripasso degli errori' }
   ];
 
   var DATA = { apps: APPS, hue: HUE, cats: ['Medicina', 'Altro'] };
