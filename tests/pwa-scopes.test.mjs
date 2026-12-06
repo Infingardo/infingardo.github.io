@@ -18,13 +18,28 @@ assert.equal(dashboardManifest.id, '/dashboard/');
 assert.equal(dashboardManifest.start_url, '/dashboard/');
 assert.equal(dashboardManifest.scope, '/dashboard/');
 assert.match(dashboardHtml, /href="\.\/manifest\.json"/);
-assert.match(dashboardHtml, /src="\.\.\/lib\/react\.min\.js"/);
-assert.match(dashboardHtml, /src="\.\.\/lib\/react-dom\.min\.js"/);
-assert.match(dashboardHtml, /src="\.\.\/lib\/babel\.min\.js"/);
-assert.match(dashboardHtml, /src="\.\.\/lib\/tailwind\.js"/);
+// Nessun framework né risorse esterne: solo file locali con percorso relativo.
+assert.doesNotMatch(dashboardHtml, /react|babel|tailwind/i);
+assert.doesNotMatch(dashboardHtml, /(src|href)=.(https?:)?\/\//);
+assert.match(dashboardHtml, /src=.\.\/apps\.js./);
+assert.match(dashboardHtml, /src=.\.\/app\.js./);
 assert.match(dashboardHtml, /serviceWorker\.register\('\.\/sw\.js'\)/);
-assert.match(dashboardWorker, /const CACHE = 'pwa-dashboard-v1';/);
+assert.match(dashboardWorker, /const CACHE = 'pwa-dashboard-v2';/);
 assert.equal(enigmisticaManifest.scope, './');
 assert.equal(sinonimiManifest.scope, './');
+
+// Elenco app: URL unici, assoluti su questo sito, categorie note, campi presenti.
+const { apps, cats, hue } = (await import('../dashboard/apps.js')).default;
+const urls = new Set();
+for (const a of apps) {
+  assert.ok(a.name && a.description && a.sub && a.url, `campi mancanti: ${JSON.stringify(a)}`);
+  assert.ok(cats.includes(a.cat), `categoria sconosciuta: ${a.name}`);
+  assert.match(a.url, /^https:\/\/infingardo\.github\.io\/[^/]+\//, `URL non valido: ${a.url}`);
+  assert.ok(!urls.has(a.url), `URL duplicato: ${a.url}`);
+  assert.ok(a.sub in hue, `tinta mancante per ${a.sub}`);
+  urls.add(a.url);
+}
+for (const f of ['./apps.js', './app.js', './index.html', './manifest.json']) assert.ok(dashboardWorker.includes(`'${f}'`), `non precaricato: ${f}`);
+assert.doesNotMatch(dashboardWorker, /\/lib\//);
 
 console.log('PWA scope configuration checks passed');
