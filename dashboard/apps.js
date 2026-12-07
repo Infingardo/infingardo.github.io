@@ -35,7 +35,6 @@
     { cat: 'Medicina', sub: 'Oncologia',   name: 'TNM 9ª Ed. - Stadiazione oncologica', url: B + 'TNM/', description: 'Classificazione TNM 9ª ed. UICC (2025): staging interattivo e referto' },
     { cat: 'Medicina', sub: 'Oncologia',   name: 'Urotelio - Proliferazioni e neoplasie', url: B + 'Urologia/urotelio/', description: 'Checklist WHO 2022 (5ª ed.) delle proliferazioni e neoplasie uroteliali' },
 
-    { cat: 'Altro', sub: 'Altro', name: 'Bretagna + Normandia 2026', url: B + 'bretagna-normandia-2026/', description: 'Dossier di viaggio interattivo, 1-13 agosto 2026' },
     { cat: 'Altro', sub: 'Altro', name: 'Dizionario Sinonimi', url: B + 'sinonimi-dizionario/', description: 'Dizionario dei sinonimi' },
     { cat: 'Altro', sub: 'Altro', name: 'Enigmistica', url: B + 'Enigmistica/', description: 'Giochi di parole e rebus' },
     { cat: 'Altro', sub: 'Altro', name: 'GeoBussola', url: B + 'GeoBussola/', description: 'La sfida delle capitali' },
